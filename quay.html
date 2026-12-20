@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Last Service | Quay transfer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#101c2c;font:17px/1.48 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 38px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c0c8c8;padding-bottom:18px}
+header strong{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:-.5px}header span,legend,label,.label{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}
+.logo{background:#122238;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.logo:before{content:'';width:17px;height:5px;transform:skew(-26deg);border-block:4px solid #ffce50}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.09;letter-spacing:-.05em;margin:30px 0 10px}p{margin:8px 0 16px;color:#435465}
+svg{width:100%;display:block}.choice{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-block:22px}fieldset{min-width:0;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:10px}
+.buttons{display:flex;gap:5px}button{background:transparent;color:inherit;border:1px solid #9aa8b2;border-radius:7px;padding:12px 6px;font:600 15px system-ui;cursor:pointer;flex:1}
+button[aria-pressed="true"]{background:#11233a;border-color:#11233a;color:white}button:hover{border-color:#101c2c}label{display:flex;justify-content:space-between}input{width:100%;margin:20px 0 0;accent-color:#0f6e59;cursor:pointer}
+#answer{border-left:5px solid #a57808;background:#f9ebc3;border-radius:0 9px 9px 0;padding:17px 20px}#answer.yes{border-color:#13785b;background:#d7f0e7}#answer.no{background:#ffe3d5;border-color:#ab4820}
+#answer strong{font-size:21px;letter-spacing:-.03em}#answer p{color:inherit;margin:3px 0 0}
+table{border-collapse:collapse;width:100%;font:14px/1.55 ui-monospace,monospace}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #c0c8c8}summary{cursor:pointer;font-weight:600;padding:16px 0}.table{overflow:auto}
+footer{margin-top:20px;color:#546477;font-size:13px}.mobile{display:none} @media(max-width:710px){main{padding:20px}.choice{grid-template-columns:1fr;gap:20px}header span{font-size:10px}svg{display:none}.mobile{display:block;border-radius:12px;background:#101c2c;padding:16px;color:white}.mobile div{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:8px 0;font-size:14px}.mobile b{font:600 21px monospace}.mobile span{color:#ccdae8;font:13px monospace}.mobile small{color:#ffce50}.mobile div:last-child{color:#92f4ce}table{font-size:12px}header strong{font-size:16px}}
+</style>
+<main>
+<header><strong><i class="logo"></i>Last Service</strong><span>Simulated timetable</span></header>
+<h1>Can 01:10 come after 01:55?</h1>
+<p>At Quay, the clocks roll back on November 1. Two trains show the same departure time. Pick one and change the walking time between platforms.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 398" role="img" aria-labelledby="title desc">
+<title id="title">Two departures at 01:10</title>
+<desc id="desc">At Quay the first train leaves 45 minutes before you arrive. The second train leaves 15 minutes after you arrive. Times on the lower row are UTC.</desc>
+<rect width="1160" height="398" rx="16" fill="#101c2c"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#cedaea">
+<rect x="40" y="28" width="58" height="33" rx="6" fill="#ffce50"/>
+<text x="69" y="51" text-anchor="middle" fill="#101c2c" font-weight="bold">Q1</text>
+<text x="114" y="52" font-weight="bold" font-size="22" fill="#ffffff">Quay</text>
+<text x="1117" y="51" text-anchor="end" letter-spacing="1.2">01 NOV 2026 · NEW YORK TIME</text>
+<path d="M40 87H1120" stroke="#3a4960"/>
+<g text-anchor="middle">
+<path d="M100 237H1060" stroke="#445971" stroke-width="9" stroke-linecap="round"/>
+<path d="M820 237H1060" stroke="#92f4ce" stroke-width="9"/>
+<path d="M116 253v4" stroke="#8298ab"/><path d="M132 253v4" stroke="#8298ab"/><path d="M148 253v4" stroke="#8298ab"/><path d="M164 253v4" stroke="#8298ab"/><path d="M180 253v10" stroke="#8298ab"/><path d="M196 253v4" stroke="#8298ab"/><path d="M212 253v4" stroke="#8298ab"/><path d="M228 253v4" stroke="#8298ab"/><path d="M244 253v4" stroke="#8298ab"/><path d="M260 253v10" stroke="#8298ab"/><path d="M276 253v4" stroke="#8298ab"/><path d="M292 253v4" stroke="#8298ab"/><path d="M308 253v4" stroke="#8298ab"/><path d="M324 253v4" stroke="#8298ab"/><path d="M340 253v10" stroke="#8298ab"/><path d="M356 253v4" stroke="#8298ab"/><path d="M372 253v4" stroke="#8298ab"/><path d="M388 253v4" stroke="#8298ab"/><path d="M404 253v4" stroke="#8298ab"/><path d="M420 253v10" stroke="#8298ab"/><path d="M436 253v4" stroke="#8298ab"/><path d="M452 253v4" stroke="#8298ab"/><path d="M468 253v4" stroke="#8298ab"/><path d="M484 253v4" stroke="#8298ab"/><path d="M500 253v10" stroke="#8298ab"/><path d="M516 253v4" stroke="#8298ab"/><path d="M532 253v4" stroke="#8298ab"/><path d="M548 253v4" stroke="#8298ab"/><path d="M564 253v4" stroke="#8298ab"/><path d="M580 253v10" stroke="#8298ab"/><path d="M596 253v4" stroke="#8298ab"/><path d="M612 253v4" stroke="#8298ab"/><path d="M628 253v4" stroke="#8298ab"/><path d="M644 253v4" stroke="#8298ab"/><path d="M660 253v10" stroke="#8298ab"/><path d="M676 253v4" stroke="#8298ab"/><path d="M692 253v4" stroke="#8298ab"/><path d="M708 253v4" stroke="#8298ab"/><path d="M724 253v4" stroke="#8298ab"/><path d="M740 253v10" stroke="#8298ab"/><path d="M756 253v4" stroke="#8298ab"/><path d="M772 253v4" stroke="#8298ab"/><path d="M788 253v4" stroke="#8298ab"/><path d="M804 253v4" stroke="#8298ab"/><path d="M820 253v10" stroke="#8298ab"/><path d="M836 253v4" stroke="#8298ab"/><path d="M852 253v4" stroke="#8298ab"/><path d="M868 253v4" stroke="#8298ab"/><path d="M884 253v4" stroke="#8298ab"/><path d="M900 253v10" stroke="#8298ab"/><path d="M916 253v4" stroke="#8298ab"/><path d="M932 253v4" stroke="#8298ab"/><path d="M948 253v4" stroke="#8298ab"/><path d="M964 253v4" stroke="#8298ab"/><path d="M980 253v10" stroke="#8298ab"/><path d="M996 253v4" stroke="#8298ab"/><path d="M1012 253v4" stroke="#8298ab"/><path d="M1028 253v4" stroke="#8298ab"/><path d="M1044 253v4" stroke="#8298ab"/>
+<path d="M900 109V263" stroke="#ffce50" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="460" y="221" font-size="20">45 min before arrival</text>
+<g transform="translate(100 0)">
+<text y="132" fill="#ffa686" font-size="16" font-weight="bold" letter-spacing="1">FIRST TRAIN</text>
+<text y="187" fill="#ffa686" font-family="monospace" font-size="48" font-weight="bold">01:10</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#ffa686" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">05:10Z</text>
+</g><g transform="translate(820 0)">
+<text y="132" fill="#f8fbff" font-size="16" font-weight="bold" letter-spacing="1">YOU ARRIVE</text>
+<text y="187" fill="#f8fbff" font-family="monospace" font-size="48" font-weight="bold">01:55</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#f8fbff" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">05:55Z</text>
+</g><g transform="translate(1060 0)">
+<text y="132" fill="#92f4ce" font-size="16" font-weight="bold" letter-spacing="1">SECOND TRAIN</text>
+<text y="187" fill="#92f4ce" font-family="monospace" font-size="48" font-weight="bold">01:10</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#92f4ce" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">06:10Z</text>
+</g>
+</g>
+<rect x="40" y="328" width="1080" height="47" rx="7" fill="#1e3045"/>
+<text x="60" y="359" font-size="20" fill="#ffce50">At 06:00 UTC, the clock rolls back to 01:00.</text>
+<text x="1100" y="359" font-size="20" fill="#92f4ce" text-anchor="end" font-weight="bold">Second train · 15 min after arrival</text>
+</g></svg>
+
+<div class="mobile">
+<div>First train <b>01:10</b> <span>05:10Z</span></div>
+<div>You arrive <b>01:55</b> <span>05:55Z</span></div>
+<small>06:00 UTC · Clocks roll back to 01:00</small>
+<div>Second train <b>01:10</b> <span>06:10Z</span></div>
+</div>
+<div class="choice">
+<fieldset><legend>Which 01:10 departure?</legend>
+<div class="buttons"><button aria-pressed="false">First</button><button aria-pressed="false">Second</button><button aria-pressed="true">Unsure</button></div>
+</fieldset>
+<div><label for="walk">Minimum transfer <output id="value" for="walk">10 min</output></label>
+<input type="range" min="0" max="30" value="10" step="1" id="walk"></div>
+</div>
+<div id="answer" role="status" aria-live="polite"><strong id="headline"></strong><p id="detail"></p></div>
+<details><summary>See the source times</summary>
+<div class="table"><table><thead><tr><th>Event</th><th>Service day</th><th>GTFS time</th><th>UTC offset</th></tr></thead><tbody></tbody></table></div>
+<p>GTFS measures time from twelve elapsed hours before local noon on the service day. A value past 24 hours keeps its original service date. Compare the two UTC instants to calculate the transfer window.</p></details>
+<footer>Fictional station · America/New_York · This offline example recalculates the schedule locally. Run the repository verifier to check the Knolo retrieval records.</footer>
+</main>
+<script>
+// All inputs describe a normalized, synthetic, single-station transfer.
+// Only the agency's zone is used. The process time zone is irrelevant.
+const hour = 3600000;
+const formats = new Map();
+
+function parts(ms, zone) {
+  if (typeof zone !== 'string' || !/^(?:UTC|[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+)$/.test(zone))
+    throw new Error('Expected a named agency time zone');
+  if (!formats.has(zone)) {
+    formats.set(zone, new Intl.DateTimeFormat('en-GB', {
+      timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+    }));
+  }
+  return Object.fromEntries(formats.get(zone).formatToParts(ms).map(x => [x.type, x.value]));
+}
+
+function wallMs(ms, zone) {
+  const p = parts(ms, zone);
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+}
+
+function noon(date, zone) {
+  if (typeof date !== 'string' || !/^20\d{6}$/.test(date)) throw new Error('Expected YYYYMMDD in 2000–2099');
+  const target = Date.UTC(+date.slice(0, 4), +date.slice(4, 6) - 1, +date.slice(6), 12);
+  if (new Date(target).toISOString().slice(0, 10).replaceAll('-', '') !== date)
+    throw new Error('Invalid service date');
+  // Try nearby offsets, then round-trip. A skipped day or a fold at local
+  // noon has no unique anchor. Never normalize it to a different date.
+  const offsets = new Set([-24, 0, 24].map(h => {
+    const ms = target + h * hour;
+    return wallMs(ms, zone) - ms;
+  }));
+  const matches = [...offsets].map(o => target - o).filter(ms => wallMs(ms, zone) === target);
+  if (matches.length !== 1) throw new Error('No unique local noon');
+  return matches[0];
+}
+
+function instant(date, time, zone) {
+  if (typeof time !== 'string' || !/^(?:[0-9]|[0-3][0-9]|4[0-7]):[0-5]\d:[0-5]\d$/.test(time))
+    throw new Error('Expected service time from 0:00:00 through 47:59:59');
+  const [h, m, s] = time.split(':').map(Number);
+  return noon(date, zone) + (h - 12) * hour + (60 * m + s) * 1000;
+}
+
+function display(ms, zone) {
+  ms = Math.floor(ms / 1000) * 1000;
+  const p = parts(ms, zone);
+  const offset = (wallMs(ms, zone) - ms) / 60000;
+  const hh = String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0');
+  const mm = String(Math.abs(offset) % 60).padStart(2, '0');
+  return {
+    date: [p.year, p.month, p.day].join('-'),
+    time: [p.hour, p.minute, p.second].join(':'),
+    offset: (offset < 0 ? '-' : '+') + hh + ':' + mm,
+    utc: new Date(ms).toISOString().replace('.000Z','Z'),
+  };
+}
+
+function exactly(obj, keys) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj) ||
+      Object.keys(obj).sort().join(' ') !== keys.slice().sort().join(' ') ||
+      !keys.every(k => Object.hasOwn(obj, k))) throw new Error('Unsupported or missing fields');
+}
+
+function event(row, zone) {
+  exactly(row, ['date','time','base','exception','access']);
+  const ms = instant(row.date, row.time, zone);
+  if (typeof row.base !== 'boolean' || ![0,1,2].includes(row.exception) ||
+      ![0,1,2,3].includes(row.access)) throw new Error('Unsupported service or access flag');
+  return { ms, ...display(ms, zone), active: row.exception === 0 ? row.base : row.exception === 1 };
+}
+
+// A yes is limited to the supplied static timetable and minimum transfer.
+// Unknowns stay unknown, even if two perfectly valid clocks are available.
+function assess(input) {
+  try {
+    exactly(input, ['zone','arrival','departure','minimum']);
+    const {zone, arrival, departure, minimum} = input;
+    if (!Number.isSafeInteger(minimum) || minimum < 0 || minimum > 86400)
+      throw new Error('Minimum must be 0–86400 whole seconds');
+    const a = event(arrival, zone), d = event(departure, zone);
+    const gap = (d.ms - a.ms) / 1000;
+    const result = { arrival:a, departure:d, gap, margin:gap - minimum };
+    const verdict = (status, reason) => ({ ...result, status, reason });
+    if (!a.active || !d.active) return verdict('no', 'inactive');
+    if (arrival.access === 1 || departure.access === 1) return verdict('no', 'restricted');
+    if (arrival.access > 1 || departure.access > 1) return verdict('unknown', 'arrangement');
+    return gap >= minimum ? verdict('yes', 'fits') : verdict('no', 'short');
+  } catch (error) {
+    return { status:'unknown', reason:'input', detail:error.message };
+  }
+}
+
+const cards = [{"zone":"America/New_York","arrival":{"date":"20261031","time":"25:55:00","base":true,"exception":0,"access":0},"departure":{"date":"20261031","time":"25:10:00","base":true,"exception":0,"access":0},"minimum":600},{"zone":"America/New_York","arrival":{"date":"20261031","time":"25:55:00","base":true,"exception":0,"access":0},"departure":{"date":"20261101","time":"01:10:00","base":true,"exception":0,"access":0},"minimum":600}];
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('button')];
+let choice = 2;
+function draw() {
+  const walk = Number($('walk').value);
+  $('value').textContent = walk + ' min';
+  const result = cards[choice] && assess({...cards[choice], minimum:walk*60});
+  $('answer').className = result?.status || '';
+  let headline = 'Ask which train the rider means.';
+  let detail = 'The first 01:10 is on Saturday’s service. The second is on Sunday’s. A clock time alone cannot tell them apart.';
+  if (result?.reason === 'input') {
+    headline = 'This browser lacks the required clock data.';
+    detail = 'Try a current browser with New York time zone support.';
+  } else if (result) {
+    const gap = result.gap/60, margin = result.margin/60;
+    headline = gap < 0 ? 'Missed by ' + -gap + ' minutes.' : margin === 0 ? 'Exactly enough time.' :
+      margin > 0 ? margin + (margin===1 ? ' minute' : ' minutes') + ' to spare.' :
+      -margin + (margin===-1 ? ' minute' : ' minutes') + ' short.';
+    detail = gap < 0 ? 'The first train leaves at 05:10 UTC. You arrive at 05:55 UTC, after it has left.' :
+      'Arrival at 05:55 UTC and departure at 06:10 UTC give you 15 minutes. The transfer requires ' + walk + (walk===1?' minute.':' minutes.');
+  }
+  $('headline').textContent = headline;
+  $('detail').textContent = detail;
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i===choice)));
+}
+buttons.forEach((b,i) => b.addEventListener('click',()=>{choice=i;draw()}));
+$('walk').addEventListener('input',draw);
+draw();
+for (const [i,leg,name] of [[0,'departure','First train'],[0,'arrival','Arrival'],[1,'departure','Second train']]) {
+  const e=cards[i][leg], row=document.querySelector('tbody').insertRow();
+  for (const text of [name,e.date,e.time,assess(cards[i])[leg]?.offset ?? 'Unknown']) row.insertCell().textContent = text;
+}
+</script>
+</html>

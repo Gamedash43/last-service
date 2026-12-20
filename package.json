@@ -1,0 +1,23 @@
+{
+  "name": "last-service",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  },
+  "description": "A local Knolo evidence pack for testing timetable decisions across midnight and clock changes.",
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node src/verify.mjs && node src/board.mjs --check",
+    "board": "node src/board.mjs",
+    "oracle": "python3 test/oracle.py"
+  }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 398" role="img" aria-labelledby="title desc">
+<title id="title">Two departures at 01:10</title>
+<desc id="desc">At Quay the first train leaves 45 minutes before you arrive. The second train leaves 15 minutes after you arrive. Times on the lower row are UTC.</desc>
+<rect width="1160" height="398" rx="16" fill="#101c2c"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#cedaea">
+<rect x="40" y="28" width="58" height="33" rx="6" fill="#ffce50"/>
+<text x="69" y="51" text-anchor="middle" fill="#101c2c" font-weight="bold">Q1</text>
+<text x="114" y="52" font-weight="bold" font-size="22" fill="#ffffff">Quay</text>
+<text x="1117" y="51" text-anchor="end" letter-spacing="1.2">01 NOV 2026 · NEW YORK TIME</text>
+<path d="M40 87H1120" stroke="#3a4960"/>
+<g text-anchor="middle">
+<path d="M100 237H1060" stroke="#445971" stroke-width="9" stroke-linecap="round"/>
+<path d="M820 237H1060" stroke="#92f4ce" stroke-width="9"/>
+<path d="M116 253v4" stroke="#8298ab"/><path d="M132 253v4" stroke="#8298ab"/><path d="M148 253v4" stroke="#8298ab"/><path d="M164 253v4" stroke="#8298ab"/><path d="M180 253v10" stroke="#8298ab"/><path d="M196 253v4" stroke="#8298ab"/><path d="M212 253v4" stroke="#8298ab"/><path d="M228 253v4" stroke="#8298ab"/><path d="M244 253v4" stroke="#8298ab"/><path d="M260 253v10" stroke="#8298ab"/><path d="M276 253v4" stroke="#8298ab"/><path d="M292 253v4" stroke="#8298ab"/><path d="M308 253v4" stroke="#8298ab"/><path d="M324 253v4" stroke="#8298ab"/><path d="M340 253v10" stroke="#8298ab"/><path d="M356 253v4" stroke="#8298ab"/><path d="M372 253v4" stroke="#8298ab"/><path d="M388 253v4" stroke="#8298ab"/><path d="M404 253v4" stroke="#8298ab"/><path d="M420 253v10" stroke="#8298ab"/><path d="M436 253v4" stroke="#8298ab"/><path d="M452 253v4" stroke="#8298ab"/><path d="M468 253v4" stroke="#8298ab"/><path d="M484 253v4" stroke="#8298ab"/><path d="M500 253v10" stroke="#8298ab"/><path d="M516 253v4" stroke="#8298ab"/><path d="M532 253v4" stroke="#8298ab"/><path d="M548 253v4" stroke="#8298ab"/><path d="M564 253v4" stroke="#8298ab"/><path d="M580 253v10" stroke="#8298ab"/><path d="M596 253v4" stroke="#8298ab"/><path d="M612 253v4" stroke="#8298ab"/><path d="M628 253v4" stroke="#8298ab"/><path d="M644 253v4" stroke="#8298ab"/><path d="M660 253v10" stroke="#8298ab"/><path d="M676 253v4" stroke="#8298ab"/><path d="M692 253v4" stroke="#8298ab"/><path d="M708 253v4" stroke="#8298ab"/><path d="M724 253v4" stroke="#8298ab"/><path d="M740 253v10" stroke="#8298ab"/><path d="M756 253v4" stroke="#8298ab"/><path d="M772 253v4" stroke="#8298ab"/><path d="M788 253v4" stroke="#8298ab"/><path d="M804 253v4" stroke="#8298ab"/><path d="M820 253v10" stroke="#8298ab"/><path d="M836 253v4" stroke="#8298ab"/><path d="M852 253v4" stroke="#8298ab"/><path d="M868 253v4" stroke="#8298ab"/><path d="M884 253v4" stroke="#8298ab"/><path d="M900 253v10" stroke="#8298ab"/><path d="M916 253v4" stroke="#8298ab"/><path d="M932 253v4" stroke="#8298ab"/><path d="M948 253v4" stroke="#8298ab"/><path d="M964 253v4" stroke="#8298ab"/><path d="M980 253v10" stroke="#8298ab"/><path d="M996 253v4" stroke="#8298ab"/><path d="M1012 253v4" stroke="#8298ab"/><path d="M1028 253v4" stroke="#8298ab"/><path d="M1044 253v4" stroke="#8298ab"/>
+<path d="M900 109V263" stroke="#ffce50" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="460" y="221" font-size="20">45 min before arrival</text>
+<g transform="translate(100 0)">
+<text y="132" fill="#ffa686" font-size="16" font-weight="bold" letter-spacing="1">FIRST TRAIN</text>
+<text y="187" fill="#ffa686" font-family="monospace" font-size="48" font-weight="bold">01:10</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#ffa686" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">05:10Z</text>
+</g><g transform="translate(820 0)">
+<text y="132" fill="#f8fbff" font-size="16" font-weight="bold" letter-spacing="1">YOU ARRIVE</text>
+<text y="187" fill="#f8fbff" font-family="monospace" font-size="48" font-weight="bold">01:55</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#f8fbff" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">05:55Z</text>
+</g><g transform="translate(1060 0)">
+<text y="132" fill="#92f4ce" font-size="16" font-weight="bold" letter-spacing="1">SECOND TRAIN</text>
+<text y="187" fill="#92f4ce" font-family="monospace" font-size="48" font-weight="bold">01:10</text>
+<circle cy="237" r="14" fill="#101c2c" stroke="#92f4ce" stroke-width="7"/>
+<text y="296" font-family="monospace" font-size="21">06:10Z</text>
+</g>
+</g>
+<rect x="40" y="328" width="1080" height="47" rx="7" fill="#1e3045"/>
+<text x="60" y="359" font-size="20" fill="#ffce50">At 06:00 UTC, the clock rolls back to 01:00.</text>
+<text x="1100" y="359" font-size="20" fill="#92f4ce" text-anchor="end" font-weight="bold">Second train · 15 min after arrival</text>
+</g></svg>
