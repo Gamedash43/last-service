@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Last Service | Quay transfer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#101c2c;font:17px/1.48 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 38px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c0c8c8;padding-bottom:18px}
+header strong{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:-.5px}header span,legend,label,.label{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}
+.logo{background:#122238;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.logo:before{content:'';width:17px;height:5px;transform:skew(-26deg);border-block:4px solid #ffce50}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.09;letter-spacing:-.05em;margin:30px 0 10px}p{margin:8px 0 16px;color:#435465}
+svg{width:100%;display:block}.choice{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-block:22px}fieldset{min-width:0;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:10px}
+.buttons{display:flex;gap:5px}button{background:transparent;color:inherit;border:1px solid #9aa8b2;border-radius:7px;padding:12px 6px;font:600 15px system-ui;cursor:pointer;flex:1}
+button[aria-pressed="true"]{background:#11233a;border-color:#11233a;color:white}button:hover{border-color:#101c2c}label{display:flex;justify-content:space-between}input{width:100%;margin:20px 0 0;accent-color:#0f6e59;cursor:pointer}
+#answer{border-left:5px solid #a57808;background:#f9ebc3;border-radius:0 9px 9px 0;padding:17px 20px}#answer.yes{border-color:#13785b;background:#d7f0e7}#answer.no{background:#ffe3d5;border-color:#ab4820}
+#answer strong{font-size:21px;letter-spacing:-.03em}#answer p{color:inherit;margin:3px 0 0}
+table{border-collapse:collapse;width:100%;font:14px/1.55 ui-monospace,monospace}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #c0c8c8}summary{cursor:pointer;font-weight:600;padding:16px 0}.table{overflow:auto}
+footer{margin-top:20px;color:#546477;font-size:13px}.mobile{display:none} @media(max-width:710px){main{padding:20px}.choice{grid-template-columns:1fr;gap:20px}header span{font-size:10px}svg{display:none}.mobile{display:block;border-radius:12px;background:#101c2c;padding:16px;color:white}.mobile div{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:8px 0;font-size:14px}.mobile b{font:600 21px monospace}.mobile span{color:#ccdae8;font:13px monospace}.mobile small{color:#ffce50}.mobile div:last-child{color:#92f4ce}table{font-size:12px}header strong{font-size:16px}}
+</style>
+<main>
+<header><strong><i class="logo"></i>Last Service</strong><span>Simulated timetable</span></header>
+<h1>Can 01:10 come after 01:55?</h1>
+<p>At Quay, the clocks roll back on November 1. Two trains show the same departure time. Pick one and change the walking time between platforms.</p>
+<!-- diagram -->
+<div class="mobile">
+<div>First train <b>01:10</b> <span>05:10Z</span></div>
+<div>You arrive <b>01:55</b> <span>05:55Z</span></div>
+<small>06:00 UTC · Clocks roll back to 01:00</small>
+<div>Second train <b>01:10</b> <span>06:10Z</span></div>
+</div>
+<div class="choice">
+<fieldset><legend>Which 01:10 departure?</legend>
+<div class="buttons"><button aria-pressed="false">First</button><button aria-pressed="false">Second</button><button aria-pressed="true">Unsure</button></div>
+</fieldset>
+<div><label for="walk">Minimum transfer <output id="value" for="walk">10 min</output></label>
+<input type="range" min="0" max="30" value="10" step="1" id="walk"></div>
+</div>
+<div id="answer" role="status" aria-live="polite"><strong id="headline"></strong><p id="detail"></p></div>
+<details><summary>See the source times</summary>
+<div class="table"><table><thead><tr><th>Event</th><th>Service day</th><th>GTFS time</th><th>UTC offset</th></tr></thead><tbody></tbody></table></div>
+<p>GTFS measures time from twelve elapsed hours before local noon on the service day. A value past 24 hours keeps its original service date. Compare the two UTC instants to calculate the transfer window.</p></details>
+<footer>Fictional station · America/New_York · This offline example recalculates the schedule locally. Run the repository verifier to check the Knolo retrieval records.</footer>
+</main>
+<script>
+/* engine */
+const cards = /* input */;
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('button')];
+let choice = 2;
+function draw() {
+  const walk = Number($('walk').value);
+  $('value').textContent = walk + ' min';
+  const result = cards[choice] && assess({...cards[choice], minimum:walk*60});
+  $('answer').className = result?.status || '';
+  let headline = 'Ask which train the rider means.';
+  let detail = 'The first 01:10 is on Saturday’s service. The second is on Sunday’s. A clock time alone cannot tell them apart.';
+  if (result?.reason === 'input') {
+    headline = 'This browser lacks the required clock data.';
+    detail = 'Try a current browser with New York time zone support.';
+  } else if (result) {
+    const gap = result.gap/60, margin = result.margin/60;
+    headline = gap < 0 ? 'Missed by ' + -gap + ' minutes.' : margin === 0 ? 'Exactly enough time.' :
+      margin > 0 ? margin + (margin===1 ? ' minute' : ' minutes') + ' to spare.' :
+      -margin + (margin===-1 ? ' minute' : ' minutes') + ' short.';
+    detail = gap < 0 ? 'The first train leaves at 05:10 UTC. You arrive at 05:55 UTC, after it has left.' :
+      'Arrival at 05:55 UTC and departure at 06:10 UTC give you 15 minutes. The transfer requires ' + walk + (walk===1?' minute.':' minutes.');
+  }
+  $('headline').textContent = headline;
+  $('detail').textContent = detail;
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i===choice)));
+}
+buttons.forEach((b,i) => b.addEventListener('click',()=>{choice=i;draw()}));
+$('walk').addEventListener('input',draw);
+draw();
+for (const [i,leg,name] of [[0,'departure','First train'],[0,'arrival','Arrival'],[1,'departure','Second train']]) {
+  const e=cards[i][leg], row=document.querySelector('tbody').insertRow();
+  for (const text of [name,e.date,e.time,assess(cards[i])[leg]?.offset ?? 'Unknown']) row.insertCell().textContent = text;
+}
+</script>
+</html>
